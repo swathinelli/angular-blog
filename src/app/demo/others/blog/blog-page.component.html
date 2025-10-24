@@ -1,0 +1,147 @@
+<div class="row">
+
+      <div class="card tbl-card"  *ngIf="hideBlogData()">
+                <div class="table-responsive">
+
+           <div class="d-flex justify-content-end m-10">
+            <button class="btn btn-outline-success btn-sm" (click)="hideBlogData.set(false)">Add New Blog</button>
+            </div>
+          <table class="table table-light table-striped table-bordered">
+            <thead>
+              <tr>
+              <th>Sr No</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Author</th>
+              <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let blog of allBlogs(); let i = index; trackBy:trackById">
+              <td>{{ i + 1 }}</td>
+              <td>{{ blog.title |titlecase}}</td>
+              <td>{{ blog.category.name |titlecase}}</td>
+              <td>{{ blog.author.email }}</td>
+              <td> 
+                <button class="btn btn-sm btn-danger mr-10 " (click)="deleteBlog(blog)">Delete</button>
+                <button class="btn btn-sm btn-warning mr-10 " (click)="editBlog(blog,i)">Edit</button>
+                <button class="btn btn-sm btn-info" [routerLink]="['/blog',blog?._id]" (click)="viewBlog(blog)">View</button>
+                </td>
+            </tr>
+            </tbody>
+           
+          </table>
+          </div>
+</div>
+
+  <div class="container  w-100" *ngIf="!hideBlogData()">
+      <div class="card">
+        <div class="card-header">
+          <div class="d-flex justify-content-end m-10">
+            <button class="btn btn-outline-primary btn-xs" (click)="hideBlogData.set(true)">Back</button>
+            </div>
+        </div>
+      
+
+        <div class="card-body">
+          <form [formGroup]="blogForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-8">
+                <div for="title" class="divider-text">Blog Title <span class="tx-danger">*</span></div>
+                <input formControlName="title" class="form-control" placeholder="Enter Title">
+              </div>
+
+              <div class="col-md-4">
+                <div for="category" class="divider-text">Category <span class="tx-danger">*</span></div>
+                <select formControlName="category" class="form-select" (change)="getSubCategories()" >
+                  <option *ngFor="let category of categories()" [value]="category._id">{{ category.name | titlecase }}
+                  </option>
+                </select>
+              </div>
+              <div class="col-md-4" *ngIf="allSubCategories().length>0">
+                <div for="category" class="divider-text">Sub Category <span class="tx-danger">*</span></div>
+                <select class="form-select" formControlName="subcategory1" (change)="getSubCategories1()">
+                  <option *ngFor="let category of allSubCategories();let i=index" [value]="category._id">
+                    {{category?.name | titlecase}}
+                  </option>
+                </select>
+              </div>
+
+
+              <div class="col-md-4" *ngIf="allSubCategories_1().length>0">
+                <div for="category" class="divider-text">Sub Category <span class="tx-danger">*</span></div>
+                <select class="form-select" formControlName="subcategory2" (change)="getSubCategories2()">
+                  <option *ngFor="let category of allSubCategories_1();let i=index" [value]="category._id">
+                    {{category?.name | titlecase}}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-4" *ngIf="allSubCategories_2().length>0">
+                <div for="category" class="divider-text">Sub Category <span class="tx-danger">*</span></div>
+                <select class="form-select" formControlName="subcategory3">
+                  <option *ngFor="let category of allSubCategories_2();let i=index" [value]="category._id">
+                    {{category?.name | titlecase}}
+                  </option>
+                </select>
+              </div>
+
+
+              <div class="col-md-12"> 
+                <div for="content" class="divider-text">Content <span class="tx-danger">*</span></div>
+                <quill-editor formControlName="content" [modules]="modules"
+                  (onEditorCreated)="quillEditor = $event" [placeholder]="'Enter Content'" [readOnly]="false"
+                  [theme]="'snow'" [style]="{'height': '150px', 'width': '100%'}"
+                  (onContentChanged)="onContentChanged($event)"></quill-editor>
+
+              </div>
+
+              <ng-container formArrayName="tags">
+                <div class="col-md-3 d-flex" *ngFor="let _ of tags.controls; index as i">
+                  <!-- <ng-container [formGroupName]="i"> -->
+
+                    <div class="mr-10">
+                      <div class="divider-text">Tag<span class="tx-danger">*</span></div>
+                      <input type="text" [formControlName]="i" class="form-control" placeholder="Enter Tag" />
+                    </div>
+
+                  <!-- </ng-container> -->
+                  <div>
+                    <div class="mt-25 m-auto text-center">
+                      <span (click)="removeTag(i)" class=" btn btn-outline-danger btn-sm">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+
+                      </span>
+
+                    </div>
+                  </div>
+
+
+                </div>
+
+              </ng-container>
+
+              <div class="col-md-2">
+                <div class="float-right mt-25">
+                  <span (click)='addMoreTags()' class=" btn btn-outline-primary btn-sm">
+                    Add More Tag
+                    <!-- <i (click)='addMoreTags()' class="fa fa-plus" aria-hidden="true"></i> -->
+                  </span>
+                </div>
+              </div>
+
+
+            </div>
+            <div class="col-md-12 text-center">
+            <button type="submit" class="btn btn-outline-success mt-10">Submit</button>
+            </div>
+          </form>
+
+          <br>
+          <br>
+        </div>
+      </div>
+    </div>
+
+
+</div>

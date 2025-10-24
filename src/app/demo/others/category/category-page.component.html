@@ -1,0 +1,93 @@
+<div class="row">
+
+  <div class="card">
+   <div class="card-header">
+<div class="d-flex justify-content-end">
+<div class="container-fluid">
+  <!-- Row for Breadcrumb -->
+  <div class="row mb-2">
+    <div class="col">
+      <nav aria-label="breadcrumb" *ngIf="!categoryFirstLevel()">
+        <ol class="breadcrumb mb-0">
+          <ng-container *ngIf="!categoryFirstLevel() && !enableCategoryForm()">
+
+          <li class="breadcrumb-item" *ngFor="let category of categoryiesNameArray(); let i = index">
+            <a class="active" (click)="backtracking(i)">{{ category.name | titlecase }}</a>
+          </li>
+        </ng-container>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Row for Buttons -->
+  <div class="row">
+    <div class="col-md-12 d-flex">
+      <button
+        *ngIf="!enableCategoryForm()"
+        type="submit"
+        class="btn btn-outline-success btn-sm ms-auto"
+        (click)="toggleAddCategory()"
+         >
+        Add 
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  <button  *ngIf="enableCategoryForm()" type="submit" class="btn btn-outline-danger btn-sm" (click)="toggleClose()">Close</button>
+  
+
+
+</div>
+  </div>    
+
+  <div class="card-body" >
+    <div *ngIf="(!enableCategoryForm())" class="mb-3">
+      <table class="table table-light table-striped table-bordered">
+     <thead>
+       <tr>
+         <th scope="col">S.No</th>
+         <th scope="col">Category Name</th>
+         <th scope="col">Actions</th>
+       </tr>
+     </thead>
+     <tbody>
+       <tr *ngFor="let category of categories(); let i = index">
+         <th scope="row">{{ i + 1 }}</th>
+         <td>{{ category.name | titlecase }}</td>
+         <td>
+            <div class="d-flex gap-3">
+           <button class="btn btn-sm btn-danger" (click)="onDeleteCategory(category._id)">Delete</button>
+           <button class="btn btn-sm btn-warning" (click)="editCategory(category)">Edit</button>
+            <button *ngIf="!categoryLastLevel()" class="btn btn-sm btn-primary" (click)="getAllSubcategory(category)">View Sub Category</button>
+
+              </div>
+         </td>
+       </tr>
+     </tbody>
+   </table>
+</div>
+  <div *ngIf="enableCategoryForm()">
+   <div class="card shadow-sm p-4 m-auto" style="width: 100%; max-width: 400px;">
+    <h5 class="card-title mb-3 text-center">{{ isEditing() ? 'Update' : 'Add New' }} {{ (editSubCategory() ) ? 'Sub Category' : 'Category' }}</h5>
+    <div *ngIf="errorMessage()" class="alert alert-danger" role="alert" >
+      {{ errorMessage()}}
+    </div>
+    <form [formGroup]="categoryForm" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label for="itemInput" class="form-label"> Name</label>
+        <input type="text" class="form-control" formControlName="name" id="itemInput" placeholder="Enter item" required>
+      </div>
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+</div>
+  </div> 
+  </div>
+</div>
+
+
+</div>

@@ -1,0 +1,38 @@
+
+<div class="ROW">
+
+
+    <div class="container w-100">
+      
+      <div class="card" style="padding: 20px;">
+        <div>
+        <div class="card-header">
+          <div class="d-flex justify-content-end m-10">
+            <button class="btn btn-outline-success btn-sm" [routerLink]="['/blog']">Back To List</button>
+            </div>
+        </div>
+        <div class="align-items-center mb-3">
+
+              <h2 class="mb-0 f-w-600 mt-2 text-center">{{ blogData?.title }}</h2>
+              <br>
+              <p class="mb-1 "><strong>Author &nbsp;: &nbsp;</strong> 
+                <span class="text-danger font-style-italic">  {{ blogData?.author?.name|titlecase }} </span>  </p>
+              <p class="mb-1"><strong>Date &nbsp;: &nbsp;</strong>
+                
+                 <span class="text-primary"> {{ blogData?.createdAt | date:'fullDate' }}</span>
+                </p>
+              <p class="mb-1"><strong>Tags &nbsp;: &nbsp;</strong> 
+                <span class="badge bg-primary m-10" *ngFor="let tag of blogData?.tags">
+                  {{tag}} 
+                </span>&nbsp;&nbsp;
+                </p>
+
+          <p class="mb-1"><strong>Category &nbsp;: &nbsp;</strong> 
+                <span class="text-danger"> {{ blogData?.category?.name|titlecase }} </span>  
+              </p>
+       
+
+        <div class="content-text" [innerHTML]="blogData?.content"></div>
+        </div>
+        </div>
+        </div>

@@ -1,15 +1,15 @@
 <ul class="list-unstyled">
   <li class="pc-h-item">
-    <a href="https://github.com/vtcs/mantis-free-angular-admin-template" target="_blank" class="pc-head-link me-0 bg-gray-200">
+    <a href="https://github.com/swathinelli/angular-blog" target="_blank" class="pc-head-link me-0 bg-gray-200">
       <i antIcon type="github" theme="outline"></i>
     </a>
   </li>
-  <li class="dropdown pc-h-item" ngbDropdown>
+  <!-- <li class="dropdown pc-h-item" ngbDropdown>
     <a href="javascript:" class="pc-head-link dropdown-toggle arrow-none me-0 bg-gray-200" data-bs-toggle="dropdown" ngbDropdownToggle>
       <i antIcon type="bell" theme="outline"></i>
       <span class="badge bg-primary pc-h-badge">3</span>
     </a>
-    <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown" ngbDropdownMenu>
+   <div class="dropdown-menu dropdown-notification dropdown-menu-end pc-h-dropdown" ngbDropdownMenu>
       <div class="dropdown-header d-flex align-items-center justify-content-between">
         <h5 class="m-0">Notification</h5>
         <a class="bg-transparent"><i class="text-success d-flex f-20" antIcon theme="outline" type="check-circle"></i></a>
@@ -87,16 +87,14 @@
       <div class="text-center py-2">
         <a href="javascript:" class="link-primary">View all</a>
       </div>
-    </div>
-  </li>
+    </div> 
+  </li> -->
   <li class="dropdown pc-h-item header-user-profile" ngbDropdown>
     <a href="javascript:" class="pc-head-link dropdown-toggle arrow-none me-0" ngbDropdownToggle>
       <img src="assets/images/user/avatar-2.jpg" alt="user-image" class="user-avatar me-2" />
-      <span class="f-w-600">John Doe</span>
+      <span class="f-w-600">{{selectedUser.name |titlecase}}</span>
     </a>
-    <a href="javascript:" class="bg-transparent" (click)="logOut()">
-      <i class="d-flex f-20" antIcon theme="outline" type="logout"></i>
-    </a>
+
 
     <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown" ngbDropdownMenu>
       <div class="dropdown-header">
@@ -105,13 +103,13 @@
             <img src="assets/images/user/avatar-2.jpg" alt="user-image" class="user-avatar wid-35" />
           </div>
           <div class="flex-grow-1 ms-3 text-start">
-            <h6 class="mb-0">JWT User</h6>
+            <h6 class="mb-0">{{selectedUser.name |titlecase}}</h6>
             <span>UI/UX Designer</span>
           </div>
           <a href="javascript:" class="bg-transparent" (click)="logOut()"><i class="d-flex f-20" antIcon theme="outline" type="logout"></i></a>
         </div>
       </div>
-      <ul ngbNav #nav="ngbNav" class="nav drp-tabs nav-fill nav-tabs">
+      <!-- <ul ngbNav #nav="ngbNav" class="nav drp-tabs nav-fill nav-tabs">
         <li ngbNavItem="1">
           <a ngbNavLink>
             <i antIcon theme="outline" type="user" class="me-2"></i>
@@ -144,8 +142,8 @@
             }
           </ng-template>
         </li>
-      </ul>
-      <div [ngbNavOutlet]="nav"></div>
+      </ul> -->
+      <!-- <div [ngbNavOutlet]="nav"></div> -->
     </div>
   </li>
 </ul>

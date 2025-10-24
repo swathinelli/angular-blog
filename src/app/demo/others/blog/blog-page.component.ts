@@ -259,6 +259,8 @@ getAllBlog(){
         this.blogForm.reset();
         this.selectedImages = []; // Clear selected images
         this.hideBlogData.set(true)
+        this.getAllBlog();
+
       },
       (error) => {
         console.error('Error adding blog:', error);

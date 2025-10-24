@@ -1,5 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // angular import
-import { Component, inject, input, output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, inject, input, OnInit, output } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 // project import
@@ -31,11 +33,11 @@ import { Auth } from 'src/app/theme/shared/service/auth.service';
 
 @Component({
   selector: 'app-nav-right',
-  imports: [IconDirective, RouterModule, NgScrollbarModule, NgbNavModule, NgbDropdownModule],
+  imports: [CommonModule, IconDirective, RouterModule, NgScrollbarModule, NgbNavModule, NgbDropdownModule],
   templateUrl: './nav-right.component.html',
   styleUrls: ['./nav-right.component.scss']
 })
-export class NavRightComponent {
+export class NavRightComponent implements OnInit{
   private iconService = inject(IconService);
 
   styleSelectorToggle = input<boolean>();
@@ -43,7 +45,7 @@ export class NavRightComponent {
   windowWidth: number;
   screenFull: boolean = true;
   private authService = inject(Auth);
-
+  selectedUser:any;  
   constructor() {
     this.windowWidth = window.innerWidth;
     this.iconService.addIcon(
@@ -68,6 +70,12 @@ export class NavRightComponent {
       ]
     );
   }
+
+    ngOnInit(): void {
+    this.selectedUser = JSON.parse(localStorage.getItem('user') || '{}');  
+
+    }
+
 
   profile = [
     {

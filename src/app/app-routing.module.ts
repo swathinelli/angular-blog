@@ -56,7 +56,10 @@ const routes: Routes = [
         path: 'login',
         loadComponent: () => import('./demo/pages/authentication/auth-login/auth-login.component').then((c) => c.AuthLoginComponent)
       },
-    
+    //  {
+    //     path: 'register',
+    //     loadComponent: () => import('./demo/pages/authentication/auth-register/auth-register.component').then((c) => c.AuthRegisterComponent)
+    //   }
     ]
   }
 ];

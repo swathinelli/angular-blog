@@ -60,6 +60,9 @@ initLoginForm() {
       this.errorMessage.set('');
       this.authService.setToken(response.token);
       this.authService.updateLogin(true);
+      const objectAsString = JSON.stringify(response.user);
+      localStorage.setItem('user',objectAsString);
+
       this.router.navigate(['/blog']);
     }, error=>{
       this.errorMessage.set(error.error.message);
